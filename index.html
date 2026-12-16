@@ -42,44 +42,61 @@
       font-family: 'Space Mono', monospace;
     }
 
-    /* Top Festivus Countdown Bar */
+    /* Top Minimalist Status Bar */
     .top-bar {
       background: var(--ink);
       color: #FFFFFF;
-      padding: 10px 16px;
+      padding: 9px 16px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 10px;
-      font-size: 0.76rem;
+      gap: 12px;
+      font-size: 0.74rem;
+      letter-spacing: 1px;
       border-bottom: 2px solid var(--border);
-    }
-
-    .countdown-pill {
-      background: var(--accent);
-      color: #FFFFFF;
-      padding: 3px 10px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      text-align: center;
     }
 
     /* Container */
     .container {
-      max-width: 760px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 24px 16px;
     }
 
-    /* Header */
+    /* Main Hero Header with Logo & Central Countdown */
     header {
       text-align: center;
-      margin-bottom: 24px;
-      padding: 26px 18px;
+      margin-bottom: 26px;
+      padding: 28px 20px 30px 20px;
       background: var(--card-bg);
       border: 2px solid var(--border);
       box-shadow: var(--shadow);
       position: relative;
+    }
+
+    /* Aluminum Pole Logo Lockup */
+    .logo-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pole-emblem {
+      width: 68px;
+      height: 84px;
+      margin-bottom: 8px;
+      filter: drop-shadow(2px 2px 0px #111111);
+    }
+
+    @keyframes poleGlint {
+      0%, 100% { opacity: 0.25; transform: translateY(0); }
+      50% { opacity: 0.95; transform: translateY(18px); }
+    }
+
+    .glint-bar {
+      animation: poleGlint 3.2s ease-in-out infinite;
     }
 
     .stamp-tag {
@@ -87,59 +104,150 @@
       border: 2px solid var(--accent);
       color: var(--accent);
       font-weight: 700;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 3px 10px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       transform: rotate(-1.5deg);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      background: #FFFFFF;
     }
 
     header h1 {
-      font-size: clamp(1.7rem, 5vw, 2.45rem);
+      font-size: clamp(1.85rem, 5.2vw, 2.75rem);
       letter-spacing: -1px;
-      line-height: 1.1;
+      line-height: 1.08;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
 
     .festivus-quote {
       font-style: italic;
-      font-size: 1.02rem;
+      font-size: 1.06rem;
       color: var(--ink);
-      margin-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    /* Central Animated Festivus Countdown Clock */
+    .countdown-stage {
+      background: #111111;
+      color: #FFFFFF;
+      border: 2px solid var(--border);
+      box-shadow: 4px 4px 0px var(--accent);
+      max-width: 580px;
+      margin: 0 auto 20px auto;
+      padding: 16px 14px 18px 14px;
+    }
+
+    .countdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #E5E7EB;
+      margin-bottom: 12px;
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      animation: pulseBeacon 1s infinite ease-in-out;
+    }
+
+    .clock-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .clock-unit {
+      background: #1F242D;
+      border: 1.5px solid #4B5563;
+      padding: 10px 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .clock-unit::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .clock-num {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #FFFFFF;
+      display: block;
+    }
+
+    .clock-unit.sec-unit {
+      border-color: var(--accent);
+      background: #271719;
+    }
+
+    .clock-unit.sec-unit .clock-num {
+      color: #FCA5A5;
+    }
+
+    @keyframes secondTick {
+      0% { transform: scale(1.12); color: #FFFFFF; }
+      100% { transform: scale(1); color: #FCA5A5; }
+    }
+
+    .tick-anim {
+      animation: secondTick 0.35s ease-out;
+    }
+
+    .clock-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #9CA3AF;
+      margin-top: 4px;
+      display: block;
     }
 
     header p.rules {
       font-size: 0.88rem;
       color: var(--muted);
-      max-width: 560px;
+      max-width: 620px;
       margin: 0 auto;
     }
 
-    /* Aluminum Pole Divider */
-    .aluminum-pole-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 22px 0;
+    /* Two-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 28px;
     }
 
-    .aluminum-pole {
-      height: 12px;
-      flex: 1;
-      background: var(--pole-shine);
-      border: 1.5px solid #374151;
-    }
-
-    .pole-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
-      white-space: nowrap;
-      font-weight: 700;
+    @media (max-width: 820px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Panel Cards */
@@ -148,7 +256,6 @@
       border: 2px solid var(--border);
       box-shadow: var(--shadow);
       padding: 22px 20px;
-      margin-bottom: 26px;
     }
 
     .panel-header {
@@ -157,22 +264,22 @@
       align-items: baseline;
       border-bottom: 2px solid var(--border);
       padding-bottom: 10px;
-      margin-bottom: 18px;
-      gap: 10px;
+      margin-bottom: 16px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .panel-header h2 {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       text-transform: uppercase;
     }
 
     .panel-sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
-    /* Form Controls */
+    /* Form Controls & Drop Targets */
     .form-group {
       margin-bottom: 14px;
     }
@@ -180,7 +287,7 @@
     label {
       display: block;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       margin-bottom: 5px;
       text-transform: uppercase;
     }
@@ -192,8 +299,9 @@
       background: #FFFFFF;
       color: var(--ink);
       font-family: 'Courier Prime', monospace;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
+      transition: background-color 0.15s, border-color 0.15s;
     }
 
     input[type="text"]:focus, textarea:focus {
@@ -206,18 +314,46 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
+      padding: 2px;
+      border: 2px dashed transparent;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .enemy-row.drag-over {
+      border-color: var(--accent);
+      background: #FEE2E2;
+    }
+
+    .enemy-row.drag-over input {
+      border-color: var(--accent);
+      background: #FFF5F5;
     }
 
     .enemy-num {
       font-family: 'Space Mono', monospace;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       width: 34px;
       text-align: center;
       background: var(--ink);
       color: #FFF;
       padding: 9px 0;
       flex-shrink: 0;
+    }
+
+    .clear-slot-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .clear-slot-btn:hover {
+      color: var(--accent);
     }
 
     .btn-primary {
@@ -227,7 +363,7 @@
       border: 2px solid var(--border);
       box-shadow: 3px 3px 0px var(--border);
       padding: 14px 18px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
@@ -255,7 +391,7 @@
       border: 2px solid var(--border);
       box-shadow: 2px 2px 0px var(--border);
       padding: 10px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
@@ -263,6 +399,87 @@
 
     .btn-secondary:hover {
       background: #F3F4F6;
+    }
+
+    /* Right Column: Draggable Popular Grievances */
+    .popular-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 590px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .drag-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0px var(--border);
+      padding: 10px 12px;
+      cursor: grab;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+
+    .drag-card:hover {
+      background: #FFF8F8;
+      border-color: var(--accent);
+      transform: translate(-1px, -1px);
+    }
+
+    .drag-card:active {
+      cursor: grabbing;
+      opacity: 0.75;
+    }
+
+    .drag-card.in-list {
+      background: #F3F4F6;
+      border-style: dashed;
+      opacity: 0.7;
+    }
+
+    .drag-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .grip-icon {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .drag-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .drag-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .drag-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      padding: 8px 10px;
     }
 
     /* Share Card Result Box */
@@ -293,146 +510,6 @@
       .share-actions {
         grid-template-columns: 1fr;
       }
-    }
-
-    /* Feats of Strength */
-    .matchup-box {
-      border: 2px solid var(--border);
-      padding: 16px;
-      background: #FFFFFF;
-      margin-bottom: 14px;
-    }
-
-    .matchup-vs {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 560px) {
-      .matchup-vs {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .vote-card-btn {
-      background: var(--card-bg);
-      border: 2px solid var(--border);
-      padding: 12px;
-      text-align: left;
-      cursor: pointer;
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.92rem;
-      font-weight: 700;
-      transition: background 0.15s;
-    }
-
-    .vote-card-btn:hover:not(:disabled) {
-      background: #FEE2E2;
-      border-color: var(--accent);
-    }
-
-    .vs-badge {
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      font-size: 0.8rem;
-      background: var(--ink);
-      color: #FFF;
-      padding: 4px 8px;
-      text-align: center;
-    }
-
-    .vote-bar-wrap {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .bar-track {
-      height: 8px;
-      background: #E5E7EB;
-      border: 1px solid var(--border);
-      margin-top: 4px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.35s ease;
-    }
-
-    /* Public Docket List */
-    .docket-item {
-      border-bottom: 1.5px solid #D1D5DB;
-      padding: 14px 0;
-    }
-
-    .docket-item:last-child {
-      border-bottom: none;
-    }
-
-    .docket-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .docket-rank {
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      color: var(--accent);
-      margin-right: 6px;
-    }
-
-    .docket-title {
-      font-weight: 700;
-      font-size: 1.02rem;
-    }
-
-    .docket-rant {
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-style: italic;
-      margin-top: 4px;
-      padding-left: 12px;
-      border-left: 2px solid #9CA3AF;
-    }
-
-    .docket-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .mini-btn {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 5px 9px;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .mini-btn.cosign:hover {
-      background: var(--ink);
-      color: #FFFFFF;
-    }
-
-    .mini-btn.pardon:hover {
-      background: #DBEAFE;
-    }
-
-    .mini-btn.voted {
-      background: var(--ink);
-      color: #FFFFFF;
     }
 
     /* Recent Filings Ticker */
@@ -483,112 +560,160 @@
 </head>
 <body>
 
-  <!-- Top Festivus Status Bar -->
+  <!-- Top Minimalist Status Bar -->
   <div class="top-bar">
-    <span class="mono-bold">NO TINSEL • DISTRACTION-FREE PORTAL</span>
-    <span id="festivusCountdown" class="countdown-pill mono-bold">FESTIVUS: DEC 23</span>
+    <span class="mono-bold">NO TINSEL • HIGH STRENGTH-TO-WEIGHT RATIO • DISTRACTION-FREE</span>
   </div>
 
   <div class="container">
-    <!-- Main Header -->
+    <!-- Main Hero Header with Aluminum Pole Logo & Central Countdown -->
     <header>
-      <div class="stamp-tag">2026 AIRING OF GRIEVANCES</div>
+      <div class="logo-lockup">
+        <!-- Custom Aluminum Pole SVG Emblem -->
+        <svg class="pole-emblem" viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Festivus Aluminum Pole Logo">
+          <defs>
+            <linearGradient id="poleMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6B7280"/>
+              <stop offset="35%" stop-color="#FFFFFF"/>
+              <stop offset="65%" stop-color="#9CA3AF"/>
+              <stop offset="100%" stop-color="#4B5563"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer Seal Frame -->
+          <rect x="4" y="4" width="72" height="88" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+          <!-- Finial Cap -->
+          <circle cx="40" cy="14" r="4.5" fill="url(#poleMetal)" stroke="#111111" stroke-width="2"/>
+          <!-- Unadorned Aluminum Shaft -->
+          <rect x="35" y="16" width="10" height="60" fill="url(#poleMetal)" stroke="#111111" stroke-width="2"/>
+          <!-- Animated Metallic Glint -->
+          <rect class="glint-bar" x="37" y="22" width="3" height="14" fill="#FFFFFF"/>
+          <!-- Heavy Base Stand -->
+          <polygon points="22,82 58,82 52,74 28,74" fill="#111111"/>
+          <rect x="16" y="82" width="48" height="5" fill="#C81E1E" stroke="#111111" stroke-width="1.5"/>
+        </svg>
+        <div class="stamp-tag">2026 AIRING OF GRIEVANCES</div>
+      </div>
+
       <h1>Officially On Notice</h1>
       <p class="festivus-quote">"I got a lot of problems with you people, and now you're gonna hear about it."</p>
-      <p class="rules">Submit up to 5 grievances for the public record. Concepts, inanimate objects, and bad habits only. <strong>No real people.</strong></p>
+
+      <!-- Central Animated Countdown Clock -->
+      <div class="countdown-stage" aria-live="polite">
+        <div class="countdown-header">
+          <span class="live-dot"></span>
+          <span id="countdownStatusLabel">TIME REMAINING TO FILE BEFORE FESTIVUS (DEC 23)</span>
+        </div>
+        <div class="clock-grid">
+          <div class="clock-unit">
+            <span id="cdDays" class="clock-num">00</span>
+            <span class="clock-label">Days</span>
+          </div>
+          <div class="clock-unit">
+            <span id="cdHours" class="clock-num">00</span>
+            <span class="clock-label">Hours</span>
+          </div>
+          <div class="clock-unit">
+            <span id="cdMins" class="clock-num">00</span>
+            <span class="clock-label">Minutes</span>
+          </div>
+          <div class="clock-unit sec-unit">
+            <span id="cdSecs" class="clock-num">00</span>
+            <span class="clock-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="rules">Type up to 5 grievances on the left, or drag popular disappointments from the right into your slots. <strong>No real people.</strong></p>
     </header>
 
-    <div class="aluminum-pole-wrap">
-      <div class="aluminum-pole"></div>
-      <span class="pole-label">Unadorned Aluminum Pole • High Strength-to-Weight</span>
-      <div class="aluminum-pole"></div>
+    <!-- 2-Column Workspace -->
+    <div class="workspace-grid">
+
+      <!-- LEFT COLUMN: Blank Spots for Your Grievances -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>1. Your Grievance List</h2>
+          <span class="panel-sub">Type or drop into any slot</span>
+        </div>
+
+        <div class="form-group">
+          <label for="authorInput">Filed By (Name or Alias)</label>
+          <input type="text" id="authorInput" placeholder="e.g., Jake P. or Frank C." maxlength="40" />
+        </div>
+
+        <div class="form-group">
+          <label>Disappointments of 2026 (Up to 5)</label>
+
+          <div class="enemy-row" data-slot="0">
+            <span class="enemy-num">#1</span>
+            <input type="text" class="enemy-input" id="enemy1" placeholder="Type grievance or drag one here..." maxlength="70" oninput="syncDragCardStates()" />
+            <button type="button" class="clear-slot-btn" title="Clear slot" onclick="clearSlot(0)">×</button>
+          </div>
+
+          <div class="enemy-row" data-slot="1">
+            <span class="enemy-num">#2</span>
+            <input type="text" class="enemy-input" id="enemy2" placeholder="Type grievance or drag one here..." maxlength="70" oninput="syncDragCardStates()" />
+            <button type="button" class="clear-slot-btn" title="Clear slot" onclick="clearSlot(1)">×</button>
+          </div>
+
+          <div class="enemy-row" data-slot="2">
+            <span class="enemy-num">#3</span>
+            <input type="text" class="enemy-input" id="enemy3" placeholder="Type grievance or drag one here..." maxlength="70" oninput="syncDragCardStates()" />
+            <button type="button" class="clear-slot-btn" title="Clear slot" onclick="clearSlot(2)">×</button>
+          </div>
+
+          <div class="enemy-row" data-slot="3">
+            <span class="enemy-num">#4</span>
+            <input type="text" class="enemy-input" id="enemy4" placeholder="Type grievance or drag one here..." maxlength="70" oninput="syncDragCardStates()" />
+            <button type="button" class="clear-slot-btn" title="Clear slot" onclick="clearSlot(3)">×</button>
+          </div>
+
+          <div class="enemy-row" data-slot="4">
+            <span class="enemy-num">#5</span>
+            <input type="text" class="enemy-input" id="enemy5" placeholder="Type grievance or drag one here..." maxlength="70" oninput="syncDragCardStates()" />
+            <button type="button" class="clear-slot-btn" title="Clear slot" onclick="clearSlot(4)">×</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="rantInput">How You Disappointed Me This Year (Optional Statement for #1)</label>
+          <textarea id="rantInput" rows="2" maxlength="140" placeholder="Swing the bat. You cannot get a hit with the lumber on your shoulder."></textarea>
+        </div>
+
+        <button id="submitBtn" class="btn-primary" onclick="submitNotice()">Put Them On Notice</button>
+
+        <!-- Shareable Summons Output -->
+        <div id="summonsResult">
+          <canvas id="summonsCanvas" width="800" height="1000"></canvas>
+          <div class="share-actions">
+            <button class="btn-primary" onclick="copyGroupChatText()">Drop in Group Chat (Copy)</button>
+            <button class="btn-secondary" onclick="downloadSummonsCard()">Save Image for Stories</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Popular Grievances (Drag & Drop or Click) -->
+      <aside class="panel">
+        <div class="panel-header">
+          <h2>2. Popular Grievances</h2>
+          <span class="panel-sub">Public Docket</span>
+        </div>
+
+        <div class="drag-hint">
+          <strong>Drag &amp; drop</strong> any grievance into a blank spot on the left (or tap to auto-fill).
+        </div>
+
+        <div id="popularList" class="popular-list">
+          <!-- Populated immediately with fallback items, then updated from Google Sheet -->
+        </div>
+      </aside>
+
     </div>
 
-    <!-- Section 1: Air Your Grievances -->
+    <!-- Recent Filings Section -->
     <section class="panel">
       <div class="panel-header">
-        <h2>1. Air Your Grievances</h2>
-        <span class="panel-sub">Disappointments of 2026</span>
-      </div>
-
-      <div class="form-group">
-        <label for="authorInput">Filed By (Name or Alias)</label>
-        <input type="text" id="authorInput" placeholder="e.g., Jake P. or Frank C." maxlength="40" />
-      </div>
-
-      <div class="form-group">
-        <label>Your Official Grievance List (Up to 5)</label>
-        <div class="enemy-row">
-          <span class="enemy-num">#1</span>
-          <input type="text" class="enemy-input" id="enemy1" placeholder="Seeing kids take a called 3rd strike" maxlength="70" />
-        </div>
-        <div class="enemy-row">
-          <span class="enemy-num">#2</span>
-          <input type="text" class="enemy-input" id="enemy2" placeholder="Taxes" maxlength="70" />
-        </div>
-        <div class="enemy-row">
-          <span class="enemy-num">#3</span>
-          <input type="text" class="enemy-input" id="enemy3" placeholder="Paper straws" maxlength="70" />
-        </div>
-        <div class="enemy-row">
-          <span class="enemy-num">#4</span>
-          <input type="text" class="enemy-input" id="enemy4" placeholder="How they keep track of time in soccer" maxlength="70" />
-        </div>
-        <div class="enemy-row">
-          <span class="enemy-num">#5</span>
-          <input type="text" class="enemy-input" id="enemy5" placeholder="People who clap when the plane lands" maxlength="70" />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="rantInput">How You Disappointed Me This Year (Optional Statement for #1)</label>
-        <textarea id="rantInput" rows="2" maxlength="140" placeholder="Swing the bat. You cannot get a hit with the lumber on your shoulder."></textarea>
-      </div>
-
-      <button id="submitBtn" class="btn-primary" onclick="submitNotice()">Put Them On Notice</button>
-
-      <!-- Shareable Summons Output -->
-      <div id="summonsResult">
-        <canvas id="summonsCanvas" width="800" height="1000"></canvas>
-        <div class="share-actions">
-          <button class="btn-primary" onclick="copyGroupChatText()">Drop in Group Chat (Copy)</button>
-          <button class="btn-secondary" onclick="downloadSummonsCard()">Save Image for Stories</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="aluminum-pole-wrap">
-      <div class="aluminum-pole"></div>
-      <span class="pole-label">Until You Pin Me, Festivus Is Not Over</span>
-      <div class="aluminum-pole"></div>
-    </div>
-
-    <!-- Section 2: Feats of Strength -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>2. Feats of Strength</h2>
-        <span class="panel-sub">Head-to-head grievance showdowns</span>
-      </div>
-      <div id="matchupsContainer">
-        <p class="panel-sub">Loading active matchups from the docket...</p>
-      </div>
-    </section>
-
-    <!-- Section 3: Public Grievance Docket -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>3. The Public Grievance Docket</h2>
-        <span class="panel-sub">Click +Air This to cosign &amp; add to your list</span>
-      </div>
-      <div id="docketContainer">
-        <p class="panel-sub">Loading public grievances...</p>
-      </div>
-    </section>
-
-    <!-- Section 4: Recent Filings -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>4. Recent Filings</h2>
+        <h2>Recent Public Filings</h2>
         <span class="panel-sub">Entered into the 2026 record</span>
       </div>
       <div id="recentContainer">
@@ -607,12 +732,29 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4xnFiRCB8NrwKRoFKDhEjwaokh6VurePxM6Mrq23HhG4_1ZxO3LWMmntZdqSGd4E/exec';
     let lastSubmittedRecord = null;
-    const votedDocket = new Set();
-    const votedMatchups = new Set();
+    const cosignedKeys = new Set();
+
+    // Immediate fallback items so the right column is ready before network fetch finishes
+    const FALLBACK_DOCKET = [
+      { key: 'seeing_kids_take_a_called_3rd_strike', name: 'Seeing kids take a called 3rd strike', cosigns: 84 },
+      { key: 'taxes', name: 'Taxes', cosigns: 79 },
+      { key: 'paper_straws', name: 'Paper straws', cosigns: 74 },
+      { key: 'how_they_keep_track_of_time_in_soccer', name: 'How they keep track of time in soccer', cosigns: 68 },
+      { key: 'people_who_clap_when_the_plane_lands', name: 'People who clap when the plane lands', cosigns: 63 },
+      { key: 'reply_all_emails', name: 'Reply-all emails', cosigns: 59 },
+      { key: 'fitted_sheets', name: 'Fitted sheets', cosigns: 55 },
+      { key: 'slow_walkers_in_airport_terminals', name: 'Slow walkers in airport terminals', cosigns: 52 },
+      { key: 'qr_code_restaurant_menus', name: 'QR code restaurant menus', cosigns: 49 },
+      { key: 'bikers_riding_two_abreast', name: 'Bikers riding two abreast', cosigns: 46 },
+      { key: 'icebreakers_at_work_meetings', name: 'Icebreakers at work meetings', cosigns: 44 },
+      { key: 'leaf_blowers_at_7_am', name: 'Leaf blowers at 7 AM', cosigns: 41 }
+    ];
 
     document.addEventListener('DOMContentLoaded', () => {
       updateFestivusCountdown();
-      setInterval(updateFestivusCountdown, 60000);
+      setInterval(updateFestivusCountdown, 1000);
+      renderPopularList(FALLBACK_DOCKET);
+      setupDropZones();
       loadBackendData();
     });
 
@@ -620,19 +762,39 @@
       const now = new Date();
       const year = now.getFullYear();
       let festivus = new Date(year, 11, 23, 0, 0, 0); // Dec 23
-      const el = document.getElementById('festivusCountdown');
+      const statusLabel = document.getElementById('countdownStatusLabel');
 
       if (now.getMonth() === 11 && now.getDate() === 23) {
-        el.textContent = 'HAPPY FESTIVUS • AIRING LIVE TODAY';
+        statusLabel.textContent = 'HAPPY FESTIVUS • AIRING OF GRIEVANCES IS LIVE TODAY';
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMins').textContent = '00';
+        document.getElementById('cdSecs').textContent = '00';
         return;
       }
+
       if (now > festivus) {
         festivus = new Date(year + 1, 11, 23, 0, 0, 0);
       }
+
       const diffMs = festivus - now;
       const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
-      el.textContent = `FESTIVUS IN ${days}D ${hours}H • DEC 23`;
+      const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+      const secs = Math.floor((diffMs / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+
+      const secEl = document.getElementById('cdSecs');
+      const secStr = String(secs).padStart(2, '0');
+      if (secEl.textContent !== secStr) {
+        secEl.textContent = secStr;
+        secEl.classList.remove('tick-anim');
+        void secEl.offsetWidth; // trigger reflow for crisp per-second pulse
+        secEl.classList.add('tick-anim');
+      }
     }
 
     function showToast(msg) {
@@ -648,14 +810,119 @@
         const res = await fetch(`${SCRIPT_URL}?action=load`);
         const data = await res.json();
         if (data.status === 'ok') {
-          renderMatchups(data.matchups || []);
-          renderDocket(data.docket || []);
+          if (data.docket && data.docket.length) {
+            renderPopularList(data.docket);
+          }
           renderRecentCases(data.recentCases || []);
         }
       } catch (err) {
         console.error('Load error:', err);
-        document.getElementById('docketContainer').innerHTML = '<p class="panel-sub">Unable to reach registry right now. Refresh to try again.</p>';
       }
+    }
+
+    function setupDropZones() {
+      const rows = document.querySelectorAll('.enemy-row');
+      rows.forEach(row => {
+        row.addEventListener('dragover', e => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'copy';
+          row.classList.add('drag-over');
+        });
+
+        row.addEventListener('dragleave', () => {
+          row.classList.remove('drag-over');
+        });
+
+        row.addEventListener('drop', e => {
+          e.preventDefault();
+          row.classList.remove('drag-over');
+          const grievanceName = e.dataTransfer.getData('text/plain');
+          const grievanceKey = e.dataTransfer.getData('application/x-key');
+          if (!grievanceName) return;
+
+          const input = row.querySelector('.enemy-input');
+          input.value = grievanceName;
+          syncDragCardStates();
+          recordCosign(grievanceName, grievanceKey);
+          showToast(`Added "${grievanceName}" to slot #${Number(row.dataset.slot) + 1}`);
+        });
+      });
+    }
+
+    function renderPopularList(items) {
+      const container = document.getElementById('popularList');
+      container.innerHTML = items.slice(0, 15).map(item => `
+        <div class="drag-card"
+             draggable="true"
+             data-name="${escapeHtml(item.name)}"
+             data-key="${escapeHtml(item.key)}"
+             ondragstart="handleDragStart(event, '${escapeJs(item.name)}', '${escapeJs(item.key)}')"
+             onclick="quickFillSlot('${escapeJs(item.name)}', '${escapeJs(item.key)}')">
+          <div class="drag-left">
+            <span class="grip-icon">⋮⋮</span>
+            <span class="drag-title">${escapeHtml(item.name)}</span>
+          </div>
+          <span class="drag-count">${item.cosigns}</span>
+        </div>
+      `).join('');
+      syncDragCardStates();
+    }
+
+    function handleDragStart(e, name, key) {
+      e.dataTransfer.setData('text/plain', name);
+      e.dataTransfer.setData('application/x-key', key);
+      e.dataTransfer.effectAllowed = 'copy';
+    }
+
+    function quickFillSlot(name, key) {
+      const inputs = Array.from(document.querySelectorAll('.enemy-input'));
+      const alreadyExists = inputs.some(i => i.value.trim().toLowerCase() === name.toLowerCase());
+      if (alreadyExists) {
+        showToast(`"${name}" is already on your list.`);
+        return;
+      }
+
+      const emptySlot = inputs.find(i => !i.value.trim());
+      if (!emptySlot) {
+        showToast('All 5 slots are full. Clear a slot or drag directly over one to replace it.');
+        return;
+      }
+
+      emptySlot.value = name;
+      syncDragCardStates();
+      recordCosign(name, key);
+      showToast(`Added "${name}" to your list!`);
+    }
+
+    function clearSlot(idx) {
+      const inputs = document.querySelectorAll('.enemy-input');
+      if (inputs[idx]) {
+        inputs[idx].value = '';
+        syncDragCardStates();
+      }
+    }
+
+    function syncDragCardStates() {
+      const currentValues = new Set(
+        Array.from(document.querySelectorAll('.enemy-input'))
+          .map(i => i.value.trim().toLowerCase())
+          .filter(Boolean)
+      );
+
+      document.querySelectorAll('.drag-card').forEach(card => {
+        const cardName = (card.dataset.name || '').toLowerCase();
+        card.classList.toggle('in-list', currentValues.has(cardName));
+      });
+    }
+
+    function recordCosign(displayName, key) {
+      if (!key || cosignedKeys.has(key)) return;
+      cosignedKeys.add(key);
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'vote_docket', enemy: displayName, type: 'cosign' })
+      }).catch(() => {});
     }
 
     async function submitNotice() {
@@ -665,7 +932,7 @@
       const rant = document.getElementById('rantInput').value.trim();
 
       if (enemies.length === 0) {
-        showToast('Enter at least 1 grievance before filing.');
+        showToast('Enter or drag at least 1 grievance before filing.');
         return;
       }
 
@@ -702,7 +969,7 @@
         showToast(`Grievance filing ${caseId} entered into the record!`);
 
         if (result.docket) {
-          renderDocket(result.docket);
+          renderPopularList(result.docket);
         } else {
           loadBackendData();
         }
@@ -864,132 +1131,12 @@
       link.click();
     }
 
-    function renderMatchups(matchups) {
-      const container = document.getElementById('matchupsContainer');
-      if (!matchups.length) {
-        container.innerHTML = '<p class="panel-sub">No active matchups right now.</p>';
-        return;
-      }
-
-      container.innerHTML = matchups.slice(0, 2).map(m => {
-        const total = (m.votesA + m.votesB) || 1;
-        const pctA = Math.round((m.votesA / total) * 100);
-        const pctB = 100 - pctA;
-        const hasVoted = votedMatchups.has(m.id);
-
-        return `
-          <div class="matchup-box" id="match-${m.id}">
-            <div style="font-size:0.75rem; font-weight:700; color:var(--accent); text-transform:uppercase;">Which grievance gets pinned first?</div>
-            <div class="matchup-vs">
-              <button class="vote-card-btn" ${hasVoted ? 'disabled' : ''} onclick="voteMatchup('${m.id}', 'A')">
-                ${escapeHtml(m.optionA)}
-                ${hasVoted ? `<div class="vote-bar-wrap">${pctA}% (${m.votesA} votes)<div class="bar-track"><div class="bar-fill" style="width:${pctA}%"></div></div></div>` : ''}
-              </button>
-              <div class="vs-badge">VS</div>
-              <button class="vote-card-btn" ${hasVoted ? 'disabled' : ''} onclick="voteMatchup('${m.id}', 'B')">
-                ${escapeHtml(m.optionB)}
-                ${hasVoted ? `<div class="vote-bar-wrap">${pctB}% (${m.votesB} votes)<div class="bar-track"><div class="bar-fill" style="width:${pctB}%"></div></div></div>` : ''}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function voteMatchup(matchupId, choice) {
-      if (votedMatchups.has(matchupId)) return;
-      votedMatchups.add(matchupId);
-      showToast('Feat of Strength vote recorded!');
-
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'vote_matchup', matchupId, choice })
-        });
-        const data = await res.json();
-        if (data.status === 'ok') {
-          loadBackendData();
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    function renderDocket(docket) {
-      const container = document.getElementById('docketContainer');
-      if (!docket.length) {
-        container.innerHTML = '<p class="panel-sub">No grievances on the docket yet.</p>';
-        return;
-      }
-
-      container.innerHTML = docket.slice(0, 15).map((item, idx) => {
-        const isCosigned = votedDocket.has(item.key + '_cosign');
-
-        return `
-          <div class="docket-item">
-            <div class="docket-top">
-              <div>
-                <span class="docket-rank">#${idx + 1}</span>
-                <span class="docket-title">${escapeHtml(item.name)}</span>
-              </div>
-              <span class="mono-bold" style="font-size:0.82rem;">${item.cosigns} COSIGNS</span>
-            </div>
-            ${item.rant ? `<div class="docket-rant">"${escapeHtml(item.rant)}"</div>` : ''}
-            <div class="docket-actions">
-              <button class="mini-btn cosign ${isCosigned ? 'voted' : ''}" onclick="cosignAndAdd('${escapeJs(item.name)}', '${escapeJs(item.key)}', this)">
-                + Air This Grievance
-              </button>
-              <button class="mini-btn pardon" onclick="pardonEnemy('${escapeJs(item.name)}', '${escapeJs(item.key)}', this)">
-                Festivus Miracle (${item.pardons})
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function cosignAndAdd(displayName, key, btnEl) {
-      const inputs = Array.from(document.querySelectorAll('.enemy-input'));
-      const alreadyInList = inputs.some(i => i.value.trim().toLowerCase() === displayName.toLowerCase());
-      if (!alreadyInList) {
-        const emptySlot = inputs.find(i => !i.value.trim());
-        if (emptySlot) {
-          emptySlot.value = displayName;
-          showToast(`Added "${displayName}" to your list & cosigned!`);
-        } else {
-          showToast(`Cosigned "${displayName}"! (Your 5 slots are full)`);
-        }
-      } else {
-        showToast(`Cosigned "${displayName}"!`);
-      }
-
-      if (votedDocket.has(key + '_cosign')) return;
-      votedDocket.add(key + '_cosign');
-      btnEl.classList.add('voted');
-
-      fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'vote_docket', enemy: displayName, type: 'cosign' })
-      }).then(() => loadBackendData());
-    }
-
-    function pardonEnemy(displayName, key, btnEl) {
-      if (votedDocket.has(key + '_pardon')) return;
-      votedDocket.add(key + '_pardon');
-      showToast(`Declared a Festivus Miracle for "${displayName}"!`);
-
-      fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'vote_docket', enemy: displayName, type: 'pardon' })
-      }).then(() => loadBackendData());
-    }
-
     function renderRecentCases(cases) {
       const container = document.getElementById('recentContainer');
-      if (!cases.length) return;
+      if (!cases.length) {
+        container.innerHTML = '<p class="panel-sub">No recent filings yet.</p>';
+        return;
+      }
 
       container.innerHTML = cases.slice(0, 5).map(c => `
         <div class="filing-card">
